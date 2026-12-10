@@ -21,7 +21,7 @@
                 <t t-set="po_title_number" t-value="(po_ref_raw + '/' + po_year + '/ILDO-OIL SA') if po_ref_raw and po_year else po_ref_raw"/>
 
                 <t t-call="web.basic_layout">
-                    <div class="page il-do-po">
+                    <div t-att-class="'page il-do-po po-short' if len(lines) &lt;= 4 and len(o.ildo_po_payment_terms or '') &lt;= 120 and sum(len(line.name or '') for line in lines) &lt;= 220 else 'page il-do-po po-long'">
                         <style>
                             .il-do-po { color:#111; font-family:'Times New Roman','DejaVu Serif',serif; font-size:15px; }
                             .il-do-po .po-body { width:82%; min-height:250mm; margin:0 auto; padding-top:9mm; box-sizing:border-box; }
@@ -44,7 +44,10 @@
                             .il-do-po .po-words { margin-top:17px; line-height:1.5; }
                             .il-do-po .po-terms { margin-top:20px; line-height:1.5; }
                             .il-do-po .po-visa { width:43%; margin-left:auto; min-height:25mm; text-align:center; page-break-inside:avoid; }
-                            .il-do-po .po-footer { width:100%; margin:33mm auto 0; font-size:9px; page-break-inside:avoid; }
+                            .il-do-po .po-footer { width:100%; font-size:9px; page-break-inside:avoid; }
+                            .il-do-po.po-short { position:relative; height:288mm; }
+                            .il-do-po.po-short .po-footer { position:absolute; bottom:0; left:0; right:0; margin:0 auto; }
+                            .il-do-po.po-long .po-footer { position:static; margin:4mm auto 0; }
                         </style>
                         <div class="po-body" style="width:82%; min-height:250mm; padding-top:9mm; box-sizing:border-box; margin:0 auto; font-family:'Times New Roman','DejaVu Serif',serif; color:#111; font-size:15px;">
 
@@ -157,7 +160,7 @@
                             </div>
 
                             <!-- Visa libre : pas de signature/cachet reproduit a partir du scan. -->
-                            <t t-set="visa_margin_mm" t-value="(80 - 8 * (len(lines) - 1)) if 1 &lt;= len(lines) &lt;= 8 else (80 if not lines else 14)"/>
+                            <t t-set="visa_margin_mm" t-value="(68 - 8 * (len(lines) - 1)) if 1 &lt;= len(lines) &lt;= 8 else (68 if not lines else 14)"/>
                             <div class="po-visa"
                                  t-att-style="'margin-top:%smm;' % visa_margin_mm">
                                 <strong>Le Directeur général</strong>
@@ -177,7 +180,30 @@
         </t>
     </template>
 
-    <record id="action_report_ildo_purchase_document" model="ir.actions.report">
+
+    <!-- Format A4 propre au bon de commande ILDO OIL. -->
+    <record
+        id="paperformat_ildo_purchase_document"
+        model="report.paperformat">
+
+        <field name="name">
+            ILDO OIL - Bon de commande fournisseur A4
+        </field>
+
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">6</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+
+    </record>
+
+<record id="action_report_ildo_purchase_document" model="ir.actions.report">
         <field name="name">Bon de commande fournisseur - ILDO OIL</field>
         <field name="model">purchase.order</field>
         <field name="report_type">qweb-pdf</field>
@@ -186,5 +212,7 @@
         <field name="binding_model_id" ref="purchase.model_purchase_order"/>
         <field name="binding_type">report</field>
         <field name="print_report_name">'Bon de commande ILDO OIL - %s' % object.name</field>
+
+        <field name="paperformat_id" ref="Custom_layouts_models_ILDO_OIL.paperformat_ildo_purchase_document"/>
     </record>
 </odoo>
