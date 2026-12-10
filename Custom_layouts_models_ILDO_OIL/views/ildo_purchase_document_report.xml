@@ -159,7 +159,7 @@
                             <!-- Visa libre : pas de signature/cachet reproduit a partir du scan. -->
                             <t t-set="visa_margin_mm" t-value="(80 - 8 * (len(lines) - 1)) if 1 &lt;= len(lines) &lt;= 8 else (80 if not lines else 14)"/>
                             <div class="po-visa"
-                                 t-att-style="'width:43%%; margin:%smm 0 0 auto; min-height:25mm; text-align:center; page-break-inside:avoid;' % visa_margin_mm">
+                                 t-att-style="'margin-top:%smm;' % visa_margin_mm">
                                 <strong>Le Directeur général</strong>
                                 <div style="height:74px;"/>
                             </div>
