@@ -64,7 +64,7 @@
                             <span t-out="o.partner_id.ifu or o.partner_id.vat or ''"/>
                             <br/>
                             <strong>Téléphone :</strong>
-                            <span t-out="o.partner_id.phone or o.partner_id.mobile or ''"/>
+                            <span t-out="o.partner_id.phone or ''"/>
                         </div>
 
                         <div class="ildo-po-obj">
