@@ -8,12 +8,15 @@
             <xpath expr="//sheet/notebook" position="inside">
                 <page name="ildo_po_document_page" string="Document ILDO OIL">
                     <group>
-                        <field name="ildo_po_subject"
-                               placeholder="Ex. : Réparation et entretien PCM"/>
                         <field name="ildo_po_payment_terms"
                                placeholder="Ex. : 30 jours après livraison et dépôt de facture"/>
                     </group>
                 </page>
+            </xpath>
+            <!-- Champ Objet sur le formulaire principal, apres Reference fournisseur. -->
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="ildo_po_subject" string="Objet du bon de commande"
+                       placeholder="Ex. : Réparation et entretien PCM"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']"
                    position="after">

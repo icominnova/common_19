@@ -16,21 +16,20 @@
                 <t t-set="words" t-value="o.currency_id.with_context(lang='fr_FR').amount_to_text(o.amount_total)"/>
                 <!-- Affichage seulement : la sequence Odoo n'est jamais modifiee. -->
                 <t t-set="po_ref_raw" t-value="(o.name or '').strip()"/>
-                <t t-set="po_ref_digits" t-value="po_ref_raw[1:] if po_ref_raw.startswith('P') and po_ref_raw[1:].isdigit() else (po_ref_raw if po_ref_raw.isdigit() else False)"/>
-                <t t-set="po_ref_display" t-value="po_ref_digits.zfill(6) if po_ref_digits else po_ref_raw"/>
-                <t t-set="po_year" t-value="o.date_order.strftime('%Y') if o.date_order else ''"/>
-                <t t-set="po_title_number" t-value="(po_ref_display + ('/' + po_year if po_year and po_year not in po_ref_display else '') + '/ILDO-OIL SA') if po_ref_display else ''"/>
+                <!-- Numero affiche : reference Odoo INCHANGEE + annee date de commande. -->
+                <t t-set="po_year" t-value="str(o.date_order.year) if o.date_order else (str(o.create_date.year) if o.create_date else '')"/>
+                <t t-set="po_title_number" t-value="(po_ref_raw + '/' + po_year + '/ILDO-OIL SA') if po_ref_raw and po_year else po_ref_raw"/>
 
                 <t t-call="web.basic_layout">
                     <div class="page il-do-po">
                         <style>
-                            .il-do-po { color:#111; font-family:'DejaVu Serif','Times New Roman',serif; font-size:14px; }
-                            .il-do-po .po-body { width:86%; min-height:230mm; margin:0 auto; padding-top:9mm; box-sizing:border-box; }
-                            .il-do-po .po-header { width:100%; height:37mm; position:relative; }
+                            .il-do-po { color:#111; font-family:'Times New Roman','DejaVu Serif',serif; font-size:15px; }
+                            .il-do-po .po-body { width:82%; min-height:230mm; margin:0 auto; padding-top:9mm; box-sizing:border-box; }
+                            .il-do-po .po-header { width:100%; height:42mm; position:relative; }
                             .il-do-po .po-header td { border:0; vertical-align:top; padding:0; }
-                            .il-do-po .po-number { font-weight:700; font-size:17px; line-height:1.25; text-align:center; white-space:nowrap; }
-                            .il-do-po .po-date { text-align:right; font-size:13px; }
-                            .il-do-po .po-supplier { border:3px double #222; text-align:center; font-weight:bold; padding:6px 10px; line-height:1.5; margin-top:6px; }
+                            .il-do-po .po-number { font-weight:700; font-size:18px; line-height:1.25; text-align:center; white-space:nowrap; }
+                            .il-do-po .po-date { text-align:right; font-size:15px; }
+                            .il-do-po .po-supplier { border:3px double #222; text-align:center; font-weight:bold; font-size:16px; padding:6px 10px; line-height:1.42; margin-top:6px; }
                             .il-do-po .po-subject { margin:5mm 0 6mm; font-weight:bold; }
                             .il-do-po .po-items { width:100%; border-collapse:collapse; table-layout:fixed; }
                             .il-do-po .po-items th, .il-do-po .po-items td { border:1.5px solid #222; padding:6px 5px; line-height:1.24; vertical-align:middle; }
@@ -47,38 +46,37 @@
                             .il-do-po .po-visa { width:43%; margin-left:auto; min-height:25mm; text-align:center; page-break-inside:avoid; }
                             .il-do-po .po-footer { width:96%; margin:4mm auto 0; font-size:9px; page-break-inside:avoid; }
                         </style>
-                        <div class="po-body" style="width:86%; min-height:230mm; padding-top:9mm; box-sizing:border-box; margin:0 auto; font-family:'DejaVu Serif','Times New Roman',serif; color:#111; font-size:14px;">
+                        <div class="po-body" style="width:82%; min-height:230mm; padding-top:9mm; box-sizing:border-box; margin:0 auto; font-family:'Times New Roman','DejaVu Serif',serif; color:#111; font-size:15px;">
 
-                            <!-- EN-TETE A4 (repere scan):
-                                 logo x≈20mm, titre y≈35mm, date y≈19mm,
-                                 cadre fournisseur y≈48mm. Le titre reste centre
-                                 sur la largeur totale independamment du logo. -->
-                            <div class="po-header" style="position:relative; height:37mm; width:100%;">
+                            <!-- EN-TETE ILDO : proche du scan papier A4.
+                                 Date ~19 mm du haut ; titre ~36 mm ;
+                                 encadre fournisseur ~53 mm du haut. -->
+                            <div class="po-header" style="position:relative; height:42mm; width:100%;">
                                 <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
-                                     style="position:absolute; left:0; top:4mm; max-width:33mm; max-height:30mm; width:auto; height:auto;"
+                                     style="position:absolute; left:0; top:2mm; max-width:41mm; max-height:39mm; width:auto; height:auto;"
                                      alt="Logo ILDO OIL"/>
-                                <div class="po-date" style="position:absolute; top:10mm; right:12mm; text-align:right; font-size:13px; white-space:nowrap;">
+                                <div class="po-date" style="position:absolute; top:10mm; right:20mm; text-align:right; font-size:15px; white-space:nowrap;">
                                     <span t-out="company.partner_id.city or 'Ouagadougou'"/>, le
                                     <span t-field="o.date_order" t-options="{'widget':'date', 'format':'dd/MM/yyyy'}"/>
                                 </div>
-                                <div class="po-number" style="position:absolute; top:25mm; left:0; right:0; font-weight:bold; font-size:17px; line-height:1.2; text-align:center; white-space:nowrap;">
-                                    BON DE COMMANDE N°<span t-out="po_title_number"/>
+                                <div class="po-number" style="position:absolute; top:27mm; left:0; right:0; font-weight:bold; font-size:18px; line-height:1.2; text-align:center; white-space:nowrap;">
+                                    BON DE COMMANDE N° <span t-out="po_title_number"/>
                                 </div>
                             </div>
 
                             <!-- Encadre fournisseur. Ne pas inventer de coordonnees manquantes. -->
-                            <div class="po-supplier" style="border:3px double #222; padding:6px 10px; text-align:center; font-weight:bold; line-height:1.38; margin-top:2mm;">
+                            <div class="po-supplier" style="border:3px double #222; padding:6px 10px; text-align:center; font-weight:bold; font-size:16px; line-height:1.42; margin-top:2mm;">
                                 <div>Destinataire : <span t-field="o.partner_id.name"/></div>
                                 <div>IFU N°<span t-out="(o.partner_id.ifu if 'ifu' in o.partner_id._fields else False) or o.partner_id.vat or ''"/></div>
                                 <div>Téléphone : <span t-out="o.partner_id.phone or ''"/></div>
                             </div>
 
-                            <div class="po-subject" style="margin:4mm 0 6mm; font-weight:bold;">
-                                <u>Objet :</u> <span t-out="o.ildo_po_subject or o.origin or ''"/>
+                            <div class="po-subject" style="margin:4mm 0 6mm; font-weight:bold; font-size:15px;">
+                                <u>Objet :</u> <span t-out="o.ildo_po_subject or ''"/>
                             </div>
 
                             <!-- Colonnes, proportions, alignements et filets du scan. -->
-                            <table class="po-items" style="width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px;">
+                            <table class="po-items" style="width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px;">
                                 <thead>
                                     <tr>
                                         <th style="width:9%; border:1.5px solid #222; padding:7px 4px; text-align:center;">N°</th>
