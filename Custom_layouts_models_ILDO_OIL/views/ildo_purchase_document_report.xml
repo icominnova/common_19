@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_ildo_purchase_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="o" t-value="o.with_context(lang='fr_FR')"/>
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+                <t t-set="lines"
+                   t-value="o.order_line.filtered(lambda l: not l.display_type)"/>
+                <t t-set="materials"
+                   t-value="lines.filtered(lambda l: (l.ildo_po_line_category or 'materials') == 'materials')"/>
+                <t t-set="labor"
+                   t-value="lines.filtered(lambda l: l.ildo_po_line_category == 'labor')"/>
+                <t t-set="materials_total" t-value="sum(materials.mapped('price_subtotal'))"/>
+                <t t-set="labor_total" t-value="sum(labor.mapped('price_subtotal'))"/>
+
+                <t t-call="web.basic_layout">
+                    <div class="page ildo-po-document">
+                        <style>
+                            .ildo-po-document { font: 11px 'DejaVu Sans', Arial, sans-serif; color: #202020; }
+                            .ildo-po-document table { width: 100%; border-collapse: collapse; }
+                            .ildo-po-head td { vertical-align: top; border: 0; }
+                            .ildo-po-title { font-weight: bold; font-size: 15px; text-align: center; margin: 15px 0 16px; }
+                            .ildo-po-dest { width: 88%; margin: 0 auto 13px; padding: 7px 8px; border: 1.5px solid #222; text-align: center; line-height: 1.6; }
+                            .ildo-po-obj { margin: 10px 0 14px; }
+                            .ildo-po-lines th, .ildo-po-lines td { border: 1px solid #222; padding: 5px 6px; }
+                            .ildo-po-lines th { text-align: center; font-weight: bold; }
+                            .ildo-po-lines thead { display: table-header-group; }
+                            .ildo-po-lines tr { page-break-inside: avoid; }
+                            .ildo-po-num { text-align: center; }
+                            .ildo-po-money { text-align: right; white-space: nowrap; }
+                            .ildo-po-summary { text-align: center; font-weight: bold; }
+                            .ildo-po-amount-words { margin-top: 16px; }
+                            .ildo-po-terms { margin-top: 17px; }
+                            .ildo-po-sign { width: 40%; margin: 55px 0 12px auto; min-height: 95px; text-align: center; page-break-inside: avoid; }
+                            .ildo-po-footer { margin-top: 20px; font-size: 9px; page-break-inside: avoid; }
+                        </style>
+
+                        <table class="ildo-po-head">
+                            <tr>
+                                <td style="width:38%;">
+                                    <img t-if="company.logo"
+                                         t-att-src="image_data_uri(company.logo)"
+                                         style="max-height:82px; max-width:135px;"
+                                         alt="Logo ILDO OIL"/>
+                                </td>
+                                <td style="width:62%; text-align:right;">
+                                    <span t-out="company.partner_id.city or 'Ouagadougou'"/>, le
+                                    <span t-field="o.date_order"
+                                          t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div class="ildo-po-title">
+                            BON DE COMMANDE N° <span t-out="o.name"/>
+                        </div>
+
+                        <div class="ildo-po-dest">
+                            <strong>Destinataire :</strong>
+                            <strong t-field="o.partner_id.name"/>
+                            <br/>
+                            <strong>IFU :</strong>
+                            <span t-out="o.partner_id.ifu or o.partner_id.vat or ''"/>
+                            <br/>
+                            <strong>Téléphone :</strong>
+                            <span t-out="o.partner_id.phone or o.partner_id.mobile or ''"/>
+                        </div>
+
+                        <div class="ildo-po-obj">
+                            <strong><u>Objet :</u></strong>
+                            <span t-out="o.ildo_po_subject or o.origin or ''"/>
+                        </div>
+
+                        <table class="ildo-po-lines">
+                            <thead>
+                                <tr>
+                                    <th style="width:7%;">N°</th>
+                                    <th style="width:41%;">Désignation</th>
+                                    <th style="width:12%;">Quantité</th>
+                                    <th style="width:20%;">Prix unitaire</th>
+                                    <th style="width:20%;">Prix total HT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="lines" t-as="line">
+                                    <td class="ildo-po-num"><span t-out="line_index + 1"/></td>
+                                    <td><span t-field="line.name"/></td>
+                                    <td class="ildo-po-num"><span t-field="line.product_qty"/></td>
+                                    <td class="ildo-po-money">
+                                        <span t-field="line.price_unit"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                    <td class="ildo-po-money">
+                                        <span t-field="line.price_subtotal"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="ildo-po-summary">TOTAL MATÉRIELS HT</td>
+                                    <td class="ildo-po-money">
+                                        <span t-out="materials_total"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="ildo-po-summary">MAIN-D'ŒUVRE HT</td>
+                                    <td class="ildo-po-money">
+                                        <span t-out="labor_total"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.amount_tax">
+                                    <td colspan="4" class="ildo-po-summary">TAXES</td>
+                                    <td class="ildo-po-money">
+                                        <span t-field="o.amount_tax"
+                                              t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="ildo-po-summary">TOTAL GÉNÉRAL TTC</td>
+                                    <td class="ildo-po-money">
+                                        <strong>
+                                            <span t-field="o.amount_total"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="ildo-po-amount-words">
+                            Arrêté le présent bon de commande à la somme de :
+                            <strong>
+                                <span t-out="o.currency_id.with_context(lang='fr_FR').amount_to_text(o.amount_total)"/>
+                            </strong>
+                        </div>
+
+                        <div class="ildo-po-terms">
+                            <strong><u>N.B. : MODALITÉS DE RÈGLEMENT</u></strong>
+                            <div style="margin-top:6px; white-space:pre-line;">
+                                <span t-out="o.ildo_po_payment_terms or (o.payment_term_id.name if o.payment_term_id else '')"/>
+                            </div>
+                        </div>
+
+                        <div class="ildo-po-sign">
+                            <strong>Le Directeur général</strong>
+                            <div style="height:70px;"/>
+                        </div>
+
+                        <div class="ildo-po-footer">
+                            <div t-field="company.report_footer"/>
+                            <t t-call="Custom_layouts_models_ILDO_OIL.ildo_footer_image"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_ildo_purchase_document" model="ir.actions.report">
+        <field name="name">Bon de commande fournisseur - ILDO OIL</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Custom_layouts_models_ILDO_OIL.report_ildo_purchase_document</field>
+        <field name="report_file">Custom_layouts_models_ILDO_OIL.report_ildo_purchase_document</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Bon de commande ILDO OIL - %s' % object.name</field>
+    </record>
+</odoo>
