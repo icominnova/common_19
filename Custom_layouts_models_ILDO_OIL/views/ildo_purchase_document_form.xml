@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_ildo_document_form" model="ir.ui.view">
+        <field name="name">purchase.order.ildo.document.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page name="ildo_po_document_page" string="Document ILDO OIL">
+                    <group>
+                        <field name="ildo_po_subject"
+                               placeholder="Ex. : Réparation et entretien PCM"/>
+                        <field name="ildo_po_payment_terms"
+                               placeholder="Ex. : 30 jours après livraison et dépôt de facture"/>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']"
+                   position="after">
+                <field name="ildo_po_line_category"
+                       string="Catégorie BC"
+                       optional="show"
+                       invisible="display_type"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

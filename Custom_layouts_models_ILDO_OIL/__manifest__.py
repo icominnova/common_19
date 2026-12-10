@@ -37,6 +37,8 @@
         'views/contenue_principale_sale.xml',
         'views/contenue_principale_purchase.xml',
         'views/contenue_principale_purchasequotation.xml',
+        'views/ildo_purchase_document_form.xml',
+        'views/ildo_purchase_document_report.xml',
         'views/invoice_global_report.xml',
         'views/report_invoice_hide.xml',
         'views/purchase_hide_totals.xml',
