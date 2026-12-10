@@ -24,7 +24,7 @@
                     <div class="page il-do-po">
                         <style>
                             .il-do-po { color:#111; font-family:'Times New Roman','DejaVu Serif',serif; font-size:15px; }
-                            .il-do-po .po-body { width:82%; min-height:230mm; margin:0 auto; padding-top:9mm; box-sizing:border-box; }
+                            .il-do-po .po-body { width:82%; min-height:250mm; margin:0 auto; padding-top:9mm; box-sizing:border-box; }
                             .il-do-po .po-header { width:100%; height:42mm; position:relative; }
                             .il-do-po .po-header td { border:0; vertical-align:top; padding:0; }
                             .il-do-po .po-number { font-weight:700; font-size:18px; line-height:1.25; text-align:center; white-space:nowrap; }
@@ -46,7 +46,7 @@
                             .il-do-po .po-visa { width:43%; margin-left:auto; min-height:25mm; text-align:center; page-break-inside:avoid; }
                             .il-do-po .po-footer { width:96%; margin:4mm auto 0; font-size:9px; page-break-inside:avoid; }
                         </style>
-                        <div class="po-body" style="width:82%; min-height:230mm; padding-top:9mm; box-sizing:border-box; margin:0 auto; font-family:'Times New Roman','DejaVu Serif',serif; color:#111; font-size:15px;">
+                        <div class="po-body" style="width:82%; min-height:250mm; padding-top:9mm; box-sizing:border-box; margin:0 auto; font-family:'Times New Roman','DejaVu Serif',serif; color:#111; font-size:15px;">
 
                             <!-- EN-TETE ILDO : proche du scan papier A4.
                                  Date ~19 mm du haut ; titre ~36 mm ;

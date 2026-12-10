@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Ancien rapport Odoo conserve.
+        Seule son entree Imprimer est masquee.
+    -->
+    <record
+        id="purchase.action_report_purchase_order"
+        model="ir.actions.report">
+
+        <field
+            name="binding_model_id"
+            eval="False"/>
+
+    </record>
+
+    <!--
+        Notre rapport ILDO OIL devient le
+        Bon de commande fournisseur visible.
+    -->
+    <record
+        id="Custom_layouts_models_ILDO_OIL.action_report_ildo_purchase_document"
+        model="ir.actions.report">
+
+        <field name="name">Bon de commande fournisseur</field>
+
+        <field
+            name="binding_model_id"
+            ref="purchase.model_purchase_order"/>
+
+    </record>
+
+</odoo>

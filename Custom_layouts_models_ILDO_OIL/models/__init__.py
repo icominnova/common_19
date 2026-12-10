@@ -21,3 +21,4 @@ from . import account_bank_statement_auto
 from . import payment_auto_reconcile_execution
 from . import general_ledger_initial_column
 from . import ildo_purchase_document
+from . import ildo_purchase_report_menu_order
