@@ -45,8 +45,8 @@
                             .il-do-po .po-terms { margin-top:20px; line-height:1.5; }
                             .il-do-po .po-visa { width:43%; margin-left:auto; min-height:25mm; text-align:center; page-break-inside:avoid; }
                             .il-do-po .po-footer { width:100%; font-size:9px; page-break-inside:avoid; }
-                            .il-do-po.po-short { position:relative; height:288mm; }
-                            .il-do-po.po-short .po-footer { position:absolute; bottom:0; left:0; right:0; margin:0 auto; }
+                            .il-do-po.po-short { position:relative; }
+                            .il-do-po.po-short .po-footer { position:fixed; bottom:2.7mm; left:0; right:0; width:100%; margin:0 auto; }
                             .il-do-po.po-long .po-footer { position:static; margin:4mm auto 0; }
                         </style>
                         <div class="po-body" style="width:82%; min-height:250mm; padding-top:9mm; box-sizing:border-box; margin:0 auto; font-family:'Times New Roman','DejaVu Serif',serif; color:#111; font-size:15px;">
