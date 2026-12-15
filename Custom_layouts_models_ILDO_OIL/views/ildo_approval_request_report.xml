@@ -82,31 +82,147 @@
                             margin: 0;
                             padding: 0;
                         }
+
+                        .il-do-approval .ia-brand {
+                            margin-bottom: 3mm;
+                        }
+                        .il-do-approval .ia-date {
+                            font-size: 12px;
+                            margin: 2mm 0 4mm;
+                            color: #27382b;
+                        }
+                        .il-do-approval .ia-title-frame {
+                            border: 1.5px solid #315f38;
+                            padding: 4mm 3mm;
+                            text-align: center;
+                            font-size: 17px;
+                            font-weight: bold;
+                            color: #245b30;
+                            margin-bottom: 5mm;
+                        }
+                        .il-do-approval .ia-procedure {
+                            width: 78mm;
+                            margin: 0 0 4mm auto;
+                            border-collapse: collapse;
+                            font-size: 11px;
+                        }
+                        .il-do-approval .ia-procedure td {
+                            border: 1px solid #7a887c;
+                            padding: 7px 9px;
+                        }
+                        .il-do-approval .ia-procedure .ia-check {
+                            width: 13mm;
+                            text-align: center;
+                            font-weight: bold;
+                            color: #18753a;
+                        }
+                        .il-do-approval .ia-procedure .ia-selected {
+                            background: #e8f3e9;
+                            font-weight: bold;
+                        }
+                        .il-do-approval .ia-undetermined {
+                            text-align: right;
+                            font-size: 9px;
+                            color: #777;
+                            margin-bottom: 3mm;
+                        }
+                        .il-do-approval .ia-object {
+                            border: 1px solid #adc9b1;
+                            background: #f4faf5;
+                            padding: 3mm 4mm;
+                            margin-bottom: 5mm;
+                            page-break-inside: avoid;
+                        }
+                        .il-do-approval .ia-object-label {
+                            font-weight: bold;
+                            color: #276636;
+                            font-size: 11px;
+                            margin-bottom: 2mm;
+                        }
+                        .il-do-approval .ia-object-value {
+                            font-size: 13px;
+                            color: #222;
+                        }
                     </style>
 
                     <div class="ia-body">
 
+
                         <!-- EN-TETE SPECIFIQUE A LA VALIDATION -->
 
-                        <table style="width:100%; border-collapse:collapse;">
-                            <tr>
-                                <td style="width:21%; vertical-align:middle;">
-                                    <img t-if="company.logo"
-                                         t-att-src="image_data_uri(company.logo)"
-                                         style="height:22mm; max-width:38mm;"
-                                         alt="ILDO OIL"/>
-                                </td>
-                                <td style="width:79%; vertical-align:middle;">
-                                    <div class="ia-main-title">
-                                        FICHE D'EXPRESSION DE DEMANDE
-                                    </div>
-                                </td>
-                            </tr>
+                        <t t-set="ia_category"
+                           t-value="(o.category_id.name or '').upper()"/>
+
+                        <t t-set="ia_express"
+                           t-value="'EXPRES' in ia_category"/>
+
+                        <t t-set="ia_normal"
+                           t-value="not ia_express and 'NORMAL' in ia_category"/>
+
+                        <!-- LOGO -->
+
+                        <div class="ia-brand">
+                            <img t-if="company.logo"
+                                 t-att-src="image_data_uri(company.logo)"
+                                 style="height:19mm; max-width:36mm;"
+                                 alt="ILDO OIL"/>
+                        </div>
+
+                        <!-- DATE DE CREATION DE LA DEMANDE -->
+
+                        <div class="ia-date">
+                            <strong>DATE :</strong>
+                            <span t-field="o.create_date"
+                                  t-options='{"widget":"date","format":"dd/MM/yyyy"}'/>
+                        </div>
+
+                        <!-- TITRE CENTRAL ENCADRE -->
+
+                        <div class="ia-title-frame">
+                            FICHE D'EXPRESSION DE DEMANDE
+                        </div>
+
+                        <!-- TYPE DE PROCEDURE -->
+
+                        <table class="ia-procedure">
+                            <tbody>
+                                <tr>
+                                    <td t-att-class="'ia-selected' if ia_express else ''">
+                                        PROCÉDURE EXPRESSE
+                                    </td>
+                                    <td class="ia-check">
+                                        <span t-if="ia_express">X</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td t-att-class="'ia-selected' if ia_normal else ''">
+                                        PROCÉDURE NORMALE
+                                    </td>
+                                    <td class="ia-check">
+                                        <span t-if="ia_normal">X</span>
+                                    </td>
+                                </tr>
+                            </tbody>
                         </table>
 
-                        <div class="ia-rule"/>
+                        <div t-if="not ia_express and not ia_normal"
+                             class="ia-undetermined">
+                            Type de procédure non défini pour cette catégorie.
+                        </div>
+
+                        <!-- OBJET DE LA DEMANDE -->
+
+                        <div class="ia-object">
+                            <div class="ia-object-label">
+                                OBJET DE LA DEMANDE
+                            </div>
+                            <div class="ia-object-value">
+                                <span t-out="o.name if o.name else o.category_id.name"/>
+                            </div>
+                        </div>
 
                         <!-- IDENTIFICATION -->
+
 
                         <div class="ia-section">
                             IDENTIFICATION DE LA DEMANDE
@@ -114,12 +230,7 @@
 
                         <table class="ia-grid">
 
-                            <tr>
-                                <td class="ia-key">Objet</td>
-                                <td>
-                                    <span t-out="o.name if 'name' in o._fields and o.name else o.category_id.name"/>
-                                </td>
-                            </tr>
+
 
                             <tr>
                                 <td class="ia-key">Catégorie</td>
