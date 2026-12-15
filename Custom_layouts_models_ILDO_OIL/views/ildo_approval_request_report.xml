@@ -143,6 +143,21 @@
                             font-size: 13px;
                             color: #222;
                         }
+
+                        /* FICHE ADMINISTRATIVE NOIR ET BLANC */
+
+                        .il-do-approval .ia-body,
+                        .il-do-approval .ia-body * {
+                            color: #111111 !important;
+                            background-color: #ffffff !important;
+                            background-image: none !important;
+                            border-color: #222222 !important;
+                        }
+
+                        .il-do-approval .ia-date {
+                            text-align: right !important;
+                            margin: 0 !important;
+                        }
                     </style>
 
                     <div class="ia-body">
@@ -159,24 +174,34 @@
                         <t t-set="ia_normal"
                            t-value="not ia_express and 'NORMAL' in ia_category"/>
 
-                        <!-- LOGO -->
 
-                        <div class="ia-brand">
-                            <img t-if="company.logo"
-                                 t-att-src="image_data_uri(company.logo)"
-                                 style="height:19mm; max-width:36mm;"
-                                 alt="ILDO OIL"/>
-                        </div>
+                        <!-- LOGO ET DATE EN HAUT -->
 
-                        <!-- DATE DE CREATION DE LA DEMANDE -->
+                        <table class="ia-top"
+                               style="width:100%; border:0; border-collapse:collapse; margin-bottom:4mm;">
+                            <tbody>
+                                <tr>
+                                    <td style="width:40%; border:0; vertical-align:middle; padding:0; text-align:left;">
+                                        <img t-if="company.logo"
+                                             t-att-src="image_data_uri(company.logo)"
+                                             style="height:19mm; max-width:36mm;"
+                                             alt="ILDO OIL"/>
+                                    </td>
 
-                        <div class="ia-date">
-                            <strong>DATE :</strong>
-                            <span t-field="o.create_date"
-                                  t-options='{"widget":"date","format":"dd/MM/yyyy"}'/>
-                        </div>
+                                    <td style="width:60%; border:0; vertical-align:middle; padding:0; text-align:right;">
+                                        <div class="ia-date"
+                                             style="text-align:right; margin:0; white-space:nowrap;">
+                                            <strong>DATE :</strong>
+                                            <span t-field="o.create_date"
+                                                  t-options='{"widget":"date","format":"dd/MM/yyyy"}'/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
 
                         <!-- TITRE CENTRAL ENCADRE -->
+
 
                         <div class="ia-title-frame">
                             FICHE D'EXPRESSION DE DEMANDE
@@ -429,9 +454,22 @@
 
                     <!-- PIED DE PAGE ILDO OIL -->
 
-                    <div class="footer ia-footer">
 
-                        <div t-field="company.report_footer"/>
+                    <div class="footer ia-footer"
+                         style="width:100%; margin:0; padding:0; font-size:9px;">
+
+                        <style type="text/css">
+                            .ia-footer .ia-legal,
+                            .ia-footer .ia-legal * {
+                                font-size:9px !important;
+                                line-height:1.12 !important;
+                                margin:0 !important;
+                                padding:0 !important;
+                            }
+                        </style>
+
+
+                        <div class="ia-legal" t-field="company.report_footer" style="font-size:9px; line-height:1.12; margin:0; padding:0;"/>
 
                         <t t-call="Custom_layouts_models_ILDO_OIL.ildo_footer_image"/>
 
