@@ -6,7 +6,7 @@
     "description": "Ajoute de nouveaux agencements pour les factures, devis, bons, etc.",
     "author": "Alain GANSONRE",
     "depends": ["base", "sale", "sale_stock", "web", "account", "account_reports", "account_accountant", "uom", "purchase", "stock",
-        'account_batch_payment',
+        'account_batch_payment', 'approvals',
     ],
     "external_dependencies": {"python": ["num2words"]},
     "assets": {
@@ -33,6 +33,7 @@
         'views/res_config_settings_views.xml',
         'views/product_template_views.xml',
         'views/external_layouts.xml',
+        'views/ildo_approval_request_report.xml',
         'views/contenue_principale.xml',
         'views/contenue_principale_sale.xml',
         'views/contenue_principale_purchase.xml',

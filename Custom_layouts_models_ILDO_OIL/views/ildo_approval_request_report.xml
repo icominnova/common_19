@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="ildo_approval_request_report"
+              inherit_id="approvals.report_aprroval_request_document"
+              priority="80">
+
+        <xpath expr="//t[@t-call='web.external_layout']"
+               position="replace">
+
+            <t t-call="web.basic_layout">
+
+                <t t-set="o" t-value="o.with_context(lang=lang)"/>
+
+                <t t-set="company"
+                   t-value="o.company_id if 'company_id' in o._fields and o.company_id else o.env.company"/>
+
+                <div class="page il-do-approval">
+
+                    <style>
+                        .il-do-approval {
+                            font-family: 'DejaVu Sans', Arial, sans-serif;
+                            color: #243029;
+                            font-size: 12px;
+                        }
+                        .il-do-approval .ia-body {
+                            width: 91%;
+                            margin: 0 auto;
+                            padding-top: 9mm;
+                        }
+                        .il-do-approval .ia-main-title {
+                            font-size: 18px;
+                            font-weight: bold;
+                            text-align: center;
+                            color: #214d2b;
+                        }
+                        .il-do-approval .ia-rule {
+                            border-top: 2px solid #348e3d;
+                            margin: 5mm 0 7mm 0;
+                        }
+                        .il-do-approval .ia-section {
+                            font-size: 12px;
+                            font-weight: bold;
+                            color: #237331;
+                            border-bottom: 1px solid #d8e7d9;
+                            padding-bottom: 5px;
+                            margin: 7mm 0 3mm 0;
+                        }
+                        .il-do-approval .ia-grid {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        .il-do-approval .ia-grid td {
+                            padding: 5px 7px;
+                            vertical-align: top;
+                            border-bottom: 1px solid #e7ece7;
+                        }
+                        .il-do-approval .ia-key {
+                            width: 24%;
+                            font-weight: bold;
+                            color: #515b54;
+                        }
+                        .il-do-approval .ia-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 2mm;
+                        }
+                        .il-do-approval .ia-table th {
+                            background: #ecf4ed;
+                            padding: 8px 6px;
+                            text-align: left;
+                            border: 1px solid #d7e4d8;
+                        }
+                        .il-do-approval .ia-table td {
+                            padding: 7px 6px;
+                            border: 1px solid #e3e9e3;
+                            vertical-align: top;
+                        }
+                        .il-do-approval .ia-footer {
+                            font-size: 9px;
+                            width: 100%;
+                            margin: 0;
+                            padding: 0;
+                        }
+                    </style>
+
+                    <div class="ia-body">
+
+                        <!-- EN-TETE SPECIFIQUE A LA VALIDATION -->
+
+                        <table style="width:100%; border-collapse:collapse;">
+                            <tr>
+                                <td style="width:21%; vertical-align:middle;">
+                                    <img t-if="company.logo"
+                                         t-att-src="image_data_uri(company.logo)"
+                                         style="height:22mm; max-width:38mm;"
+                                         alt="ILDO OIL"/>
+                                </td>
+                                <td style="width:79%; vertical-align:middle;">
+                                    <div class="ia-main-title">
+                                        FICHE D'EXPRESSION DE DEMANDE
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div class="ia-rule"/>
+
+                        <!-- IDENTIFICATION -->
+
+                        <div class="ia-section">
+                            IDENTIFICATION DE LA DEMANDE
+                        </div>
+
+                        <table class="ia-grid">
+
+                            <tr>
+                                <td class="ia-key">Objet</td>
+                                <td>
+                                    <span t-out="o.name if 'name' in o._fields and o.name else o.category_id.name"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="ia-key">Catégorie</td>
+                                <td>
+                                    <span t-field="o.category_id.name"/>
+                                </td>
+                            </tr>
+
+                            <tr t-if="o.reference">
+                                <td class="ia-key">Référence</td>
+                                <td>
+                                    <span t-field="o.reference"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="ia-key">Demandeur</td>
+                                <td>
+                                    <span t-field="o.request_owner_id"/>
+                                </td>
+                            </tr>
+
+                            <tr t-if="o.date">
+                                <td class="ia-key">Date</td>
+                                <td>
+                                    <span t-field="o.date"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="ia-key">Statut</td>
+                                <td>
+                                    <span t-field="o.request_status"
+                                          t-att-style="'font-weight:bold;color:#24813b;' if o.request_status == 'approved' else ('font-weight:bold;color:#b83d35;' if o.request_status == 'refused' else 'font-weight:bold;color:#966d19;')"/>
+                                </td>
+                            </tr>
+
+                            <tr t-if="o.partner_id">
+                                <td class="ia-key">Contact</td>
+                                <td>
+                                    <span t-field="o.partner_id"/>
+                                </td>
+                            </tr>
+
+                            <tr t-if="o.location">
+                                <td class="ia-key">Lieu</td>
+                                <td>
+                                    <span t-field="o.location"/>
+                                </td>
+                            </tr>
+
+                            <tr t-if="o.amount">
+                                <td class="ia-key">Montant</td>
+                                <td>
+                                    <span t-field="o.amount"/>
+                                </td>
+                            </tr>
+
+                            <tr t-if="o.date_start">
+                                <td class="ia-key">Période</td>
+                                <td>
+                                    <span t-field="o.date_start"/>
+                                    <span t-if="o.date_end">
+                                        au <span t-field="o.date_end"/>
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- DESCRIPTION -->
+
+                        <t t-if="o.reason">
+
+                            <div class="ia-section">
+                                DESCRIPTION ET JUSTIFICATION
+                            </div>
+
+                            <div t-field="o.reason"
+                                 style="padding:5px 7px; white-space:pre-line;"/>
+
+                        </t>
+
+                        <!-- CIRCUIT D'APPROBATION -->
+
+                        <div class="ia-section">
+                            CIRCUIT D'APPROBATION
+                        </div>
+
+                        <table class="ia-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Approbateur</th>
+                                    <th style="width:29%;">Décision</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr t-foreach="o.approver_ids"
+                                    t-as="approver">
+
+                                    <td>
+                                        <span t-field="approver.user_id.name"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="approver.status"
+                                              t-att-style="'font-weight:bold;color:#24813b;' if approver.status == 'approved' else ('font-weight:bold;color:#b83d35;' if approver.status == 'refused' else 'color:#966d19;')"/>
+                                    </td>
+
+                                </tr>
+
+                                <tr t-if="not o.approver_ids">
+                                    <td colspan="2">
+                                        Aucun approbateur renseigné.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                        <!-- PRODUITS OU SERVICES -->
+
+                        <t t-if="o.product_line_ids">
+
+                            <div class="ia-section">
+                                PRODUITS OU SERVICES DEMANDÉS
+                            </div>
+
+                            <table class="ia-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Désignation</th>
+                                        <th style="width:19%;">Quantité</th>
+                                        <th style="width:20%;">Unité</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr t-foreach="o.product_line_ids"
+                                        t-as="product_line">
+
+                                        <td>
+                                            <span t-field="product_line.product_id"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="product_line.quantity"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="product_line.product_uom_id"/>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </t>
+
+                        <!-- PIECES JUSTIFICATIVES -->
+
+                        <t t-if="o.attachment_ids">
+
+                            <div class="ia-section">
+                                PIÈCES JUSTIFICATIVES
+                            </div>
+
+                            <table class="ia-table">
+
+                                <tbody>
+
+                                    <tr t-foreach="o.attachment_ids"
+                                        t-as="attachment">
+
+                                        <td>
+                                            <span t-out="attachment.name"/>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </t>
+
+                    </div>
+
+                    <!-- PIED DE PAGE ILDO OIL -->
+
+                    <div class="footer ia-footer">
+
+                        <div t-field="company.report_footer"/>
+
+                        <t t-call="Custom_layouts_models_ILDO_OIL.ildo_footer_image"/>
+
+                    </div>
+
+                </div>
+
+            </t>
+
+        </xpath>
+
+    </template>
+
+    <!-- FORMAT PAPIER RESERVE A LA VALIDATION -->
+
+    <record id="paperformat_ildo_approval_request"
+            model="report.paperformat">
+
+        <field name="name">
+            ILDO OIL - Fiche expression de demande A4
+        </field>
+
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">32</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+
+    </record>
+
+    <!-- ASSOCIATION A L'ACTION STANDARD DE VALIDATION -->
+
+    <record id="approvals.action_report_approval_request"
+            model="ir.actions.report">
+
+        <field name="paperformat_id"
+               ref="Custom_layouts_models_ILDO_OIL.paperformat_ildo_approval_request"/>
+
+    </record>
+
+</odoo>
