@@ -16,10 +16,12 @@
         ],
         "account_reports.assets_pdf_export": [
             "Custom_layouts_models_ILDO_OIL/static/src/scss/partner_ledger_portrait.scss",
+            "Custom_layouts_models_ILDO_OIL/static/src/scss/aged_balance_pdf.scss",
         ],
     },
     "data": [
         "views/partner_ledger_portrait_pdf.xml",
+        "views/aged_balance_portrait_pdf.xml",
         'security/ir.model.access.csv',
         'data/paperformat_no_header.xml',
         'data/ildo_invoice_sequences.xml',

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template
+        id="ildo_aged_balance_portrait_pdf_main"
+        inherit_id="account_reports.pdf_export_main"
+        primary="True">
+
+        <xpath
+            expr="//div[@class='d-flex align-items-start']"
+            position="replace">
+
+            <div class="ildo_aged_portrait_wrap">
+
+                <t t-foreach="lines" t-as="line">
+
+                    <div class="ildo_aged_record">
+
+                        <div class="ildo_aged_name"
+                             t-out="line.get('name')"/>
+
+                        <div t-if="line.get('ildo_aged_details')"
+                             class="ildo_aged_meta">
+
+                            <t t-foreach="line['ildo_aged_details']"
+                               t-as="item">
+
+                                <span class="ildo_aged_meta_item">
+                                    <strong t-out="item['label']"/> :
+                                    <span t-out="item['value']"/>
+                                </span>
+
+                            </t>
+                        </div>
+
+                        <table class="ildo_aged_periods">
+
+                            <colgroup>
+                                <col/>
+                                <col/>
+                                <col/>
+                                <col/>
+                            </colgroup>
+
+                            <tbody>
+
+                                <tr class="ildo_aged_headers">
+                                    <th t-out="line['ildo_aged_headers']['period0']"/>
+                                    <th t-out="line['ildo_aged_headers']['period1']"/>
+                                    <th t-out="line['ildo_aged_headers']['period2']"/>
+                                    <th t-out="line['ildo_aged_headers']['total']"/>
+                                </tr>
+
+                                <tr class="ildo_aged_values">
+                                    <td t-out="line['ildo_aged_amounts']['period0']"/>
+                                    <td t-out="line['ildo_aged_amounts']['period1']"/>
+                                    <td t-out="line['ildo_aged_amounts']['period2']"/>
+                                    <td t-out="line['ildo_aged_amounts']['total']"/>
+                                </tr>
+
+                                <tr class="ildo_aged_headers">
+                                    <th t-out="line['ildo_aged_headers']['period3']"/>
+                                    <th t-out="line['ildo_aged_headers']['period4']"/>
+                                    <th t-out="line['ildo_aged_headers']['period5']"/>
+                                    <th></th>
+                                </tr>
+
+                                <tr class="ildo_aged_values">
+                                    <td t-out="line['ildo_aged_amounts']['period3']"/>
+                                    <td t-out="line['ildo_aged_amounts']['period4']"/>
+                                    <td t-out="line['ildo_aged_amounts']['period5']"/>
+                                    <td></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </t>
+
+            </div>
+
+        </xpath>
+
+    </template>
+
+</odoo>
