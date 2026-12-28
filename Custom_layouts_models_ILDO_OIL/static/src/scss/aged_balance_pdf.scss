@@ -1,9 +1,9 @@
 /*
- * ILDO OIL - Balances agees clients et fournisseurs.
- * Styles limites aux exports PDF de ces deux rapports.
+ * ILDO OIL - Balances agees.
+ * Presentation PDF clients et fournisseurs.
  */
 
-/* PDF STANDARD : PAYSAGE */
+/* PAYSAGE */
 
 .o_content.ildo_aged_landscape_pdf {
 
@@ -13,45 +13,73 @@
 
     table.o_table {
 
-        font-size: 9.5pt !important;
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
 
-        thead th {
-            font-size: 9pt !important;
-            white-space: normal !important;
-            line-height: 1.15 !important;
-            padding: 5px 3px !important;
+        colgroup {
+
+            col.largest_column {
+                width: 27% !important;
+            }
+
+            col.table_column:not(.largest_column) {
+                width: auto !important;
+            }
         }
 
-        tbody td {
-            font-size: 9pt !important;
-            line-height: 1.2 !important;
-            padding: 4px 3px !important;
-            vertical-align: top;
+        thead {
+            display: table-header-group;
+
+            th {
+                font-size: 8.7pt !important;
+                line-height: 1.2 !important;
+                padding: 5px 3px !important;
+                white-space: normal !important;
+                vertical-align: bottom;
+            }
         }
 
-        tbody td:first-child {
-            white-space: normal !important;
-            overflow-wrap: break-word;
-            word-wrap: break-word;
-        }
+        tbody {
 
-        tbody td:not(:first-child) {
-            white-space: nowrap !important;
-            word-break: normal !important;
-            overflow-wrap: normal !important;
+            tr {
+                page-break-inside: avoid;
+            }
+
+            td {
+                padding: 5px 3px !important;
+                font-size: 9pt !important;
+                line-height: 1.25 !important;
+                vertical-align: middle;
+            }
+
+            td:first-child {
+                white-space: normal !important;
+                overflow-wrap: break-word;
+                word-wrap: break-word;
+            }
+
+            td:not(:first-child) {
+                font-size: 8.5pt !important;
+                text-align: right !important;
+                white-space: nowrap !important;
+                word-break: normal !important;
+                overflow-wrap: normal !important;
+            }
         }
     }
 }
 
-/* PDF PORTRAIT */
+/* PORTRAIT */
 
 .o_content.ildo_aged_portrait_pdf {
 
     margin: 4px !important;
 
     header {
+
         padding: 4px !important;
-        margin-bottom: 8px !important;
+        margin-bottom: 10px !important;
 
         .o_title {
             font-size: 14pt !important;
@@ -62,62 +90,103 @@
         }
     }
 
-    .ildo_aged_portrait_wrap {
+    .ildo_aged_compact_wrap {
         width: 100%;
     }
 
-    .ildo_aged_record {
-        page-break-inside: avoid;
-        margin: 0 0 9px 0;
-        padding: 0 0 5px 0;
-        border-bottom: 1px solid #ddd;
-    }
-
-    .ildo_aged_name {
-        font-weight: bold;
-        font-size: 10pt;
-        line-height: 1.25;
-        white-space: normal;
-        overflow-wrap: break-word;
-    }
-
-    .ildo_aged_meta {
-        margin: 2px 0;
-        font-size: 8.5pt;
-        line-height: 1.2;
-    }
-
-    .ildo_aged_meta_item {
-        display: inline-block;
-        margin-right: 9px;
-    }
-
-    table.ildo_aged_periods {
+    table.ildo_aged_compact_table {
 
         width: 100% !important;
         table-layout: fixed !important;
         border-collapse: collapse !important;
-        margin: 2px 0 0 !important;
-        font-size: 9pt !important;
+        margin-bottom: 12px !important;
 
-        th, td {
-            width: 25%;
-            padding: 3px 4px !important;
-            border: 1px solid #d8d8d8;
-            vertical-align: middle;
+        > thead {
+
+            display: table-header-group;
+
+            th {
+                font-size: 9pt !important;
+                padding: 7px 5px !important;
+                background: #e7e9ed;
+                border-bottom: 1px solid #999;
+                text-align: left;
+                white-space: normal !important;
+            }
+
+            th.ildo_aged_total {
+                text-align: right !important;
+            }
         }
 
-        th {
-            font-size: 8.5pt !important;
+        > tbody {
+
+            > tr {
+                page-break-inside: avoid;
+            }
+
+            > tr.ildo_aged_report_total {
+                background: #eef0f2;
+                font-weight: bold;
+            }
+
+            > tr > td {
+                padding: 7px 5px !important;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+        }
+
+        .ildo_aged_partner_name {
+            font-size: 9.5pt !important;
             font-weight: bold;
-            line-height: 1.15;
-            text-align: right;
-            background: #f0f0f0;
+            line-height: 1.25;
+            white-space: normal !important;
+            overflow-wrap: break-word;
         }
 
-        td {
+        .ildo_aged_partner_meta {
+            margin-top: 3px;
+            font-size: 8pt;
+            line-height: 1.2;
+        }
+
+        table.ildo_aged_bucket_table {
+
+            width: 100% !important;
+            border-collapse: collapse !important;
+            table-layout: fixed !important;
+            margin: 0 !important;
+
+            td {
+                border: none !important;
+                padding: 2px 1px !important;
+                vertical-align: top;
+            }
+
+            td.ildo_aged_bucket_label {
+                width: 36%;
+                font-size: 8pt !important;
+                line-height: 1.2;
+                white-space: normal !important;
+                overflow-wrap: break-word;
+            }
+
+            td.ildo_aged_bucket_value {
+                width: 64%;
+                font-size: 8.5pt !important;
+                line-height: 1.2;
+                text-align: right !important;
+                white-space: nowrap !important;
+                word-break: normal !important;
+                overflow-wrap: normal !important;
+            }
+        }
+
+        td.ildo_aged_total_cell {
             font-size: 9pt !important;
-            text-align: right;
+            font-weight: bold;
+            text-align: right !important;
             white-space: nowrap !important;
             word-break: normal !important;
             overflow-wrap: normal !important;

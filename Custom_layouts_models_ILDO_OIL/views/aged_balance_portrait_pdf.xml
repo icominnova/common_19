@@ -10,74 +10,118 @@
             expr="//div[@class='d-flex align-items-start']"
             position="replace">
 
-            <div class="ildo_aged_portrait_wrap">
+            <div class="ildo_aged_compact_wrap">
 
-                <t t-foreach="lines" t-as="line">
+                <table class="o_table ildo_aged_compact_table">
 
-                    <div class="ildo_aged_record">
+                    <colgroup>
+                        <col style="width:28%;"/>
+                        <col style="width:26%;"/>
+                        <col style="width:26%;"/>
+                        <col style="width:20%;"/>
+                    </colgroup>
 
-                        <div class="ildo_aged_name"
-                             t-out="line.get('name')"/>
+                    <thead>
+                        <tr>
+                            <th>Partenaire</th>
+                            <th>À date - 60 jours</th>
+                            <th>61 jours et plus</th>
+                            <th class="ildo_aged_total">Total</th>
+                        </tr>
+                    </thead>
 
-                        <div t-if="line.get('ildo_aged_details')"
-                             class="ildo_aged_meta">
+                    <tbody>
 
-                            <t t-foreach="line['ildo_aged_details']"
-                               t-as="item">
+                        <t t-foreach="lines" t-as="line">
 
-                                <span class="ildo_aged_meta_item">
-                                    <strong t-out="item['label']"/> :
-                                    <span t-out="item['value']"/>
-                                </span>
+                            <tr
+                                t-att-class="'ildo_aged_report_total' if line.get('name') == report_title else 'ildo_aged_partner_row'"
+                                t-att-style="'page-break-before: always;' if line.get('page_break') else ''">
 
-                            </t>
-                        </div>
+                                <td class="ildo_aged_partner_cell">
 
-                        <table class="ildo_aged_periods">
+                                    <div class="ildo_aged_partner_name"
+                                         t-out="line.get('name')"/>
 
-                            <colgroup>
-                                <col/>
-                                <col/>
-                                <col/>
-                                <col/>
-                            </colgroup>
+                                    <div
+                                        t-if="line.get('ildo_aged_details')"
+                                        class="ildo_aged_partner_meta">
 
-                            <tbody>
+                                        <t
+                                            t-foreach="line['ildo_aged_details']"
+                                            t-as="item">
 
-                                <tr class="ildo_aged_headers">
-                                    <th t-out="line['ildo_aged_headers']['period0']"/>
-                                    <th t-out="line['ildo_aged_headers']['period1']"/>
-                                    <th t-out="line['ildo_aged_headers']['period2']"/>
-                                    <th t-out="line['ildo_aged_headers']['total']"/>
-                                </tr>
+                                            <div>
+                                                <strong t-out="item['label']"/> :
+                                                <span t-out="item['value']"/>
+                                            </div>
 
-                                <tr class="ildo_aged_values">
-                                    <td t-out="line['ildo_aged_amounts']['period0']"/>
-                                    <td t-out="line['ildo_aged_amounts']['period1']"/>
-                                    <td t-out="line['ildo_aged_amounts']['period2']"/>
-                                    <td t-out="line['ildo_aged_amounts']['total']"/>
-                                </tr>
+                                        </t>
 
-                                <tr class="ildo_aged_headers">
-                                    <th t-out="line['ildo_aged_headers']['period3']"/>
-                                    <th t-out="line['ildo_aged_headers']['period4']"/>
-                                    <th t-out="line['ildo_aged_headers']['period5']"/>
-                                    <th></th>
-                                </tr>
+                                    </div>
 
-                                <tr class="ildo_aged_values">
-                                    <td t-out="line['ildo_aged_amounts']['period3']"/>
-                                    <td t-out="line['ildo_aged_amounts']['period4']"/>
-                                    <td t-out="line['ildo_aged_amounts']['period5']"/>
-                                    <td></td>
-                                </tr>
+                                </td>
 
-                            </tbody>
-                        </table>
+                                <td class="ildo_aged_period_cell">
 
-                    </div>
+                                    <table class="ildo_aged_bucket_table">
+                                        <tbody>
 
-                </t>
+                                            <t
+                                                t-foreach="('period0', 'period1', 'period2')"
+                                                t-as="key">
+
+                                                <tr>
+                                                    <td class="ildo_aged_bucket_label"
+                                                        t-out="line['ildo_aged_headers'][key]"/>
+
+                                                    <td class="ildo_aged_bucket_value"
+                                                        t-out="line['ildo_aged_amounts'][key]"/>
+                                                </tr>
+
+                                            </t>
+
+                                        </tbody>
+                                    </table>
+
+                                </td>
+
+                                <td class="ildo_aged_period_cell">
+
+                                    <table class="ildo_aged_bucket_table">
+                                        <tbody>
+
+                                            <t
+                                                t-foreach="('period3', 'period4', 'period5')"
+                                                t-as="key">
+
+                                                <tr>
+                                                    <td class="ildo_aged_bucket_label"
+                                                        t-out="line['ildo_aged_headers'][key]"/>
+
+                                                    <td class="ildo_aged_bucket_value"
+                                                        t-out="line['ildo_aged_amounts'][key]"/>
+                                                </tr>
+
+                                            </t>
+
+                                        </tbody>
+                                    </table>
+
+                                </td>
+
+                                <td class="ildo_aged_total_cell">
+                                    <strong
+                                        t-out="line['ildo_aged_amounts']['total']"/>
+                                </td>
+
+                            </tr>
+
+                        </t>
+
+                    </tbody>
+
+                </table>
 
             </div>
 
