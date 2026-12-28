@@ -158,6 +158,13 @@
                             text-align: right !important;
                             margin: 0 !important;
                         }
+
+                        .il-do-approval .ia-top-clean,
+                        .il-do-approval .ia-top-clean * {
+                            border: 0 !important;
+                            outline: none !important;
+                            box-shadow: none !important;
+                        }
                     </style>
 
                     <div class="ia-body">
@@ -177,28 +184,30 @@
 
                         <!-- LOGO ET DATE EN HAUT -->
 
-                        <table class="ia-top"
-                               style="width:100%; border:0; border-collapse:collapse; margin-bottom:4mm;">
-                            <tbody>
-                                <tr>
-                                    <td style="width:40%; border:0; vertical-align:middle; padding:0; text-align:left;">
-                                        <img t-if="company.logo"
-                                             t-att-src="image_data_uri(company.logo)"
-                                             style="height:19mm; max-width:36mm;"
-                                             alt="ILDO OIL"/>
-                                    </td>
 
-                                    <td style="width:60%; border:0; vertical-align:middle; padding:0; text-align:right;">
-                                        <div class="ia-date"
-                                             style="text-align:right; margin:0; white-space:nowrap;">
+                        <!-- ENTETE SANS BORDURES -->
+                        <div class="ia-top-clean"
+                             style="width:100%; margin:0 0 4mm 0;
+                                    padding:0; border:0; overflow:hidden;">
+
+                            <div style="float:left; width:39%;
+                                        margin:0; padding:0; border:0;">
+                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="height:19mm; max-width:36mm;" alt="ILDO OIL"/>
+                            </div>
+
+                            <div style="float:right; width:59%;
+                                        margin:0; padding:0;
+                                        border:0; text-align:right;">
+                                <div class="ia-date" style="text-align:right; margin:0; white-space:nowrap;">
                                             <strong>DATE :</strong>
-                                            <span t-field="o.create_date"
-                                                  t-options='{"widget":"date","format":"dd/MM/yyyy"}'/>
+                                            <span t-field="o.create_date" t-options="{&quot;widget&quot;:&quot;date&quot;,&quot;format&quot;:&quot;dd/MM/yyyy&quot;}"/>
                                         </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                            </div>
+
+                            <div style="clear:both; height:0;
+                                        line-height:0; border:0;"/>
+                        </div>
+
 
                         <!-- TITRE CENTRAL ENCADRE -->
 
